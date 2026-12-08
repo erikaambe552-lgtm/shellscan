@@ -132,6 +132,18 @@ class RootRouteTests(TestCase):
         self.assertEqual(self.client.get('/').status_code, 200)
         self.assertEqual(self.client.get('/favicon.ico').status_code, 200)
 
+    def test_api_root_lists_available_endpoints(self):
+        response = self.client.get('/api/')
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload['message'], 'SEASTEAM API is running.')
+        self.assertEqual(payload['endpoints']['predict'], '/api/predict/')
+        self.assertEqual(
+            payload['endpoints']['shellfish_advisory'],
+            '/api/advisories/shellfish/',
+        )
+
 
 class ShellfishAdvisoryTests(TestCase):
     def setUp(self):

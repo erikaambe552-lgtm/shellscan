@@ -28,6 +28,19 @@ IMAGE_SHAPE = (224, 224)
 IMAGES_DIR = Path(__file__).resolve().parent / 'images'
 IMAGES_DIR.mkdir(exist_ok=True)
 
+
+def api_root(request):
+    return JsonResponse({
+        'message': 'SEASTEAM API is running.',
+        'endpoints': {
+            'predict': '/api/predict/',
+            'shellfish_advisory': '/api/advisories/shellfish/',
+            'shellfish_advisory_pdf': '/api/advisories/shellfish/pdf/',
+            'shellfish_advisory_history': '/api/advisories/shellfish/history/',
+        },
+    })
+
+
 @csrf_exempt
 @require_http_methods(["GET", "POST"])
 def shellfish_advisory(request):
