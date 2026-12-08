@@ -20,7 +20,8 @@ DEFAULT_ALLOWED_HOSTS = [
     '0.0.0.0',
     '10.0.2.2',
     '192.168.216.50',
-    'project-cx7m.onrender.com',
+    'shellscan-ncv2.onrender.com',
+    
 ]
 ALLOWED_HOSTS = [
     host.strip()
@@ -40,7 +41,7 @@ DEFAULT_CORS_ORIGINS = [
     'http://127.0.0.1',
     'http://10.0.2.2',
     'http://192.168.216.50',
-    'https://project-cx7m.onrender.com',
+    'https://shellscan-ncv2.onrender.com',
 ]
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
@@ -50,7 +51,7 @@ CORS_ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 DEFAULT_CSRF_TRUSTED_ORIGINS = [
-    'https://project-cx7m.onrender.com',
+    'https://shellscan-ncv2.onrender.com',
 ]
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
